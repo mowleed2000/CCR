@@ -322,3 +322,39 @@ textarea.form-control{min-height:116px;resize:vertical}
 @media(max-width:980px){.role-card-grid,.insight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.article-layout{grid-template-columns:minmax(0,720px);gap:28px}.article-aside{position:static;grid-template-columns:1fr 1fr}.roles-note{align-items:flex-start;flex-direction:column}}
 @media(max-width:680px){.hero-video-hero{min-height:calc(100svh - 88px)}.hero-background-video{object-position:57% center}.hero-video-shade{background:linear-gradient(90deg,rgba(5,20,35,.92),rgba(7,25,42,.63)),linear-gradient(0deg,rgba(5,20,35,.55),transparent 54%)}.hero-content{padding-block:75px}.hero-video-hero .hero-headline{font-size:clamp(42px,12vw,60px)}.hero-offer-panel{align-items:flex-start;padding:15px}.hero-offer-panel div span{font-size:11px}.hero-scroll-cue{display:none}.role-card-grid,.insight-grid,.article-aside{grid-template-columns:1fr}.role-image-wrap{height:220px}.role-directory-heading,.insight-intro{align-items:flex-start;flex-direction:column;gap:8px}.role-page-header{padding-block:64px 48px}.article-top{padding-top:46px}.article-cover{height:260px}.article-body{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.hero-background-video{display:none}.hero-video-hero{background:#10283f}.hero-eyebrow-dot,.hero-scroll-cue span{animation:none}.role-card,.insight-card,.role-image-wrap img,.insight-image img{transition:none}}
+
+/* Polished layout, brand and form states */
+.header-inner{min-height:96px}
+.brand-logo{width:186px;max-height:88px}
+.brand-logo-mobile{width:158px;height:auto;max-height:78px;object-fit:contain}
+.footer-logo{width:218px;max-height:118px}
+.hero-content{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+.hero-video-hero{min-height:min(900px,calc(100svh - 112px))}
+.hero-video-hero .hero-text-col{max-width:720px}
+.hero-video-hero .hero-headline{max-width:720px;font-size:clamp(42px,5.2vw,72px);line-height:1.05;letter-spacing:-.05em;text-wrap:balance}
+.hero-video-hero .hero-subheading{max-width:620px}
+.section-dark .feature-card .text-white{color:var(--ink)}
+.section-dark .feature-card .text-muted-light{color:#536579}
+.section-dark .section-subtitle{color:#d5e0e9}
+.section-dark .feature-card{border-color:rgba(17,35,55,.12)}
+.contact-layout-grid{grid-template-columns:minmax(270px,.82fr) minmax(0,1.18fr);gap:clamp(24px,4vw,48px);align-items:stretch}
+.contact-info-panel{height:100%;min-width:0;padding:clamp(22px,3vw,34px);border:1px solid var(--line);background:linear-gradient(145deg,#f4f6f8,#edf1f4)}
+.contact-info-panel img{aspect-ratio:16/10;object-fit:cover;border-radius:14px}
+.contact-form-panel,.form-card{min-width:0}
+.form-type-selector{gap:10px}
+.type-tab-btn{min-height:48px;transition:background .2s,border-color .2s,color .2s}
+.type-tab-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.form-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.file-help-text{margin:0;color:#536579;font-size:.78rem;line-height:1.55}
+.form-consent{display:flex;align-items:flex-start;gap:10px;color:#465b6e;font-size:.8rem;line-height:1.55}
+.form-consent input{flex:none;margin-top:4px;accent-color:var(--gold-dark)}
+.form-consent a,.privacy-link{color:#795818;text-decoration:underline;text-underline-offset:2px}
+.form-status-message[role=status]{scroll-margin-top:100px}
+.privacy-content{max-width:860px}
+.privacy-content h2{margin:32px 0 10px;color:var(--navy);font-size:clamp(1.35rem,2vw,1.8rem)}
+.privacy-content h2:first-child{margin-top:0}
+.privacy-content p{max-width:80ch;line-height:1.8}
+.privacy-content a{color:#795818;text-decoration:underline;text-underline-offset:2px}
+.thank-you-section{display:grid;min-height:56vh;align-items:center}
+@media(max-width:920px){.contact-layout-grid{grid-template-columns:1fr;gap:26px}.contact-info-panel{height:auto}}
+@media(max-width:680px){.header-inner{min-height:78px}.brand-logo{width:145px;max-height:72px}.brand-logo-mobile{width:145px;max-height:72px}.hero-content{width:min(var(--max),calc(100% - 36px));padding-block:72px}.hero-video-hero{min-height:calc(100svh - 88px)}.hero-video-hero .hero-headline{font-size:clamp(40px,10vw,58px);line-height:1.06}.footer-logo{width:190px;max-height:100px}.contact-layout-grid{grid-template-columns:minmax(0,1fr)}.contact-info-panel{padding:23px}}

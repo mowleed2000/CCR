@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8">
@@ -27,7 +27,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="site-logo-link" aria-label="Collab Create Recruitment Home">
-        <span class="brand-lockup"><span class="brand-monogram" aria-hidden="true">CC</span><span class="brand-copy"><strong>Collab Create</strong><small>Recruitment</small></span></span>
+        <img src="assets/images/ccr-logo-navy.png" alt="Collab Create Recruitment" class="brand-logo">
       </a>
 
       <nav class="desktop-nav" aria-label="Main Navigation">
@@ -44,8 +44,8 @@
       </nav>
 
       <div class="header-actions">
-        <a href="#register" class="btn btn-secondary btn-sm">Register CV</a>
-        <a href="employers.html" class="btn btn-primary btn-sm d-none-mobile">Hire Talent</a>
+        <a href="candidates.html#register" class="btn btn-secondary btn-sm">Register CV</a>
+        <a href="employers.html#enquiry" class="btn btn-primary btn-sm d-none-mobile">Hire Talent</a>
         <button id="nav-toggle" class="mobile-toggle-btn" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-nav">
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
@@ -59,7 +59,7 @@
   <div id="nav-backdrop" class="nav-backdrop" aria-hidden="true"></div>
   <aside id="mobile-nav" class="mobile-nav-drawer" aria-hidden="true">
     <div class="mobile-nav-header">
-      <span class="brand-lockup"><span class="brand-monogram" aria-hidden="true">CC</span><span class="brand-copy"><strong>Collab Create</strong><small>Recruitment</small></span></span>
+      <img src="assets/images/ccr-logo-navy.png" alt="Collab Create Recruitment" class="brand-logo-mobile">
       <button id="nav-close" class="mobile-close-btn" aria-label="Close Navigation Menu">&times;</button>
     </div>
     <nav class="mobile-nav-body" aria-label="Mobile Navigation">
@@ -74,7 +74,7 @@
         <li><a href="contact.html" class="mobile-nav-link">Contact</a></li>
       </ul>
       <div class="mobile-nav-actions">
-        <a href="#register" class="btn btn-secondary btn-block">Register CV</a>
+        <a href="candidates.html#register" class="btn btn-secondary btn-block">Register CV</a>
         <div class="mobile-contact-info">
           <span>Candidate Inquiries:</span>
           <a href="mailto:info@collabcreaterecruitment.com">info@collabcreaterecruitment.com</a>
@@ -162,8 +162,8 @@
         <div class="grid-2-col align-center">
           <div class="image-showcase-wrapper">
             <img 
-              src="assets/images/care-worker.jpg" 
-              alt="Hand reaching toward a bright morning sunrise symbolizing new beginnings and career progression" 
+              src="assets/images/candidate-portraits.jpg"
+              alt="A diverse group of professionals representing candidates across different role areas"
               class="featured-image rounded-xl shadow-lg"
               loading="lazy"
             >
@@ -199,7 +199,12 @@
         </div>
 
         <div class="form-card max-w-3xl mx-auto mt-10">
-          <form class="enquiry-form" method="POST" novalidate>
+          <form class="enquiry-form" action="https://formsubmit.co/info@collabcreaterecruitment.com" method="POST" enctype="multipart/form-data" novalidate data-file-upload>
+            <input type="hidden" name="_next" value="https://mowleed2000.github.io/CCR/thanks.html">
+            <input type="hidden" name="_subject" value="New CV registration">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_url" value="https://mowleed2000.github.io/CCR/candidates.html">
+            <div class="form-honeypot" aria-hidden="true"><label>Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
             <input type="hidden" name="enquiry_type" value="candidate">
 
             <div class="form-row-2">
@@ -254,6 +259,14 @@
               <label class="form-label" for="cand-message">Summary of Career Goals & Key Skills</label>
               <textarea id="cand-message" name="message" class="form-control" rows="4" placeholder="Briefly describe your recent roles, qualifications (e.g. Food Hygiene, Driving Licence, Office Software), or preferred location..."></textarea>
             </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cand-cv">Upload your CV <span class="required">*</span></label>
+              <input type="file" id="cand-cv" name="attachment" class="form-control" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required aria-describedby="cand-cv-help">
+              <p id="cand-cv-help" class="file-help-text">PDF or Word document (.doc or .docx), up to 10 MB.</p>
+            </div>
+
+            <label class="form-consent"><input type="checkbox" name="privacy_consent" value="I have read the privacy information" required><span>I have read the <a href="privacy.html">privacy information</a> and agree that my details and CV may be used to respond to my recruitment enquiry.</span></label>
 
             <div class="form-reassurance-box">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
@@ -328,7 +341,7 @@
       <div class="footer-grid">
         <div class="footer-brand-col">
           <a href="index.html" class="footer-logo-link">
-            <span class="brand-lockup"><span class="brand-monogram" aria-hidden="true">CC</span><span class="brand-copy"><strong>Collab Create</strong><small>Recruitment</small></span></span>
+            <img src="assets/images/ccr-logo-white.png" alt="Collab Create Recruitment" class="footer-logo" loading="lazy">
           </a>
           <p class="footer-tagline">
             Recruitment support for employers and candidates, with a clear 28-day payment arrangement for placements.

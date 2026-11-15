@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8">
@@ -27,7 +27,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="site-logo-link" aria-label="Collab Create Recruitment Home">
-        <span class="brand-lockup"><span class="brand-monogram" aria-hidden="true">CC</span><span class="brand-copy"><strong>Collab Create</strong><small>Recruitment</small></span></span>
+        <img src="assets/images/ccr-logo-navy.png" alt="Collab Create Recruitment" class="brand-logo">
       </a>
 
       <!-- Desktop Navigation -->
@@ -46,8 +46,8 @@
 
       <!-- Header Actions -->
       <div class="header-actions">
-        <a href="candidates.html" class="btn btn-secondary btn-sm d-none-mobile">Register CV</a>
-        <a href="employers.html" class="btn btn-primary btn-sm">Hire Talent</a>
+        <a href="candidates.html#register" class="btn btn-secondary btn-sm d-none-mobile">Register CV</a>
+        <a href="employers.html#enquiry" class="btn btn-primary btn-sm">Hire Talent</a>
         <button id="nav-toggle" class="mobile-toggle-btn" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-nav">
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
@@ -61,7 +61,7 @@
   <div id="nav-backdrop" class="nav-backdrop" aria-hidden="true"></div>
   <aside id="mobile-nav" class="mobile-nav-drawer" aria-hidden="true">
     <div class="mobile-nav-header">
-      <span class="brand-lockup"><span class="brand-monogram" aria-hidden="true">CC</span><span class="brand-copy"><strong>Collab Create</strong><small>Recruitment</small></span></span>
+      <img src="assets/images/ccr-logo-navy.png" alt="Collab Create Recruitment" class="brand-logo-mobile">
       <button id="nav-close" class="mobile-close-btn" aria-label="Close Navigation Menu">&times;</button>
     </div>
     <nav class="mobile-nav-body" aria-label="Mobile Navigation">
@@ -76,8 +76,8 @@
         <li><a href="contact.html" class="mobile-nav-link">Contact</a></li>
       </ul>
       <div class="mobile-nav-actions">
-        <a href="employers.html" class="btn btn-primary btn-block">Hire Talent</a>
-        <a href="candidates.html" class="btn btn-secondary btn-block">Register CV</a>
+        <a href="employers.html#enquiry" class="btn btn-primary btn-block">Hire Talent</a>
+        <a href="candidates.html#register" class="btn btn-secondary btn-block">Register CV</a>
         <div class="mobile-contact-info">
           <span>Direct Enquiry:</span>
           <a href="mailto:info@collabcreaterecruitment.com">info@collabcreaterecruitment.com</a>
@@ -89,8 +89,8 @@
   <main id="main-content">
     <!-- Full-screen animated recruitment graph background -->
     <section class="hero-section hero-video-hero">
-      <video class="hero-background-video" autoplay loop muted playsinline preload="auto" poster="assets/images/chart-poster.jpg" aria-hidden="true" tabindex="-1">
-        <source src="assets/videos/hero-chart.mp4" type="video/mp4">
+      <video class="hero-background-video" loop muted playsinline preload="none" poster="assets/images/chart-poster.jpg" aria-hidden="true" tabindex="-1" data-hero-video>
+        <source data-src="assets/videos/hero-chart.mp4" type="video/mp4">
       </video>
       <div class="hero-video-shade" aria-hidden="true"></div>
       <div class="hero-video-lines" aria-hidden="true"></div>
@@ -237,7 +237,7 @@
                 </li>
               </ul>
               <div class="portal-action">
-                <a href="candidates.html" class="btn btn-secondary btn-block">Register Your CV With Us &rarr;</a>
+                <a href="candidates.html#register" class="btn btn-secondary btn-block">Register Your CV With Us &rarr;</a>
               </div>
             </div>
           </div>
@@ -440,7 +440,7 @@
             </div>
             <div class="btn-group mt-8">
               <a href="employers.html#enquiry" class="btn btn-primary">Request Candidate Profiles</a>
-              <a href="candidates.html" class="btn btn-secondary">Submit Your Resume</a>
+              <a href="candidates.html#register" class="btn btn-secondary">Submit Your Resume</a>
             </div>
           </div>
           <div class="image-showcase-wrapper">
@@ -485,7 +485,7 @@
         <!-- Col 1: Brand & Logo -->
         <div class="footer-brand-col">
           <a href="index.html" class="footer-logo-link">
-            <span class="brand-lockup"><span class="brand-monogram" aria-hidden="true">CC</span><span class="brand-copy"><strong>Collab Create</strong><small>Recruitment</small></span></span>
+            <img src="assets/images/ccr-logo-white.png" alt="Collab Create Recruitment" class="footer-logo" loading="lazy">
           </a>
           <p class="footer-tagline">
             Recruitment support for employers and candidates, with a clear 28-day payment arrangement for placements.

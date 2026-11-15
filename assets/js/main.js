@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Collab Create Recruitment (CCR)
  * Core Client-Side Interactivity
  */
@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initEnquiryForms();
   initCurrentYear();
   initMotionReveal();
+  initHeroVideo();
 });
 
 /**
@@ -68,6 +69,36 @@ function initMobileNav() {
       closeMenu();
     }
   });
+}
+
+/**
+ * Load the decorative homepage video only after the page has loaded.
+ * Keep a still poster for reduced motion, data saver and small-screen visitors.
+ */
+function initHeroVideo() {
+  const video = document.querySelector('[data-hero-video]');
+  const source = video?.querySelector('source[data-src]');
+  if (!video || !source) return;
+
+  const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = Boolean(connection?.saveData);
+  const slowConnection = /(^|-)2g$/.test(connection?.effectiveType || '');
+  if (reduceMotion || saveData || slowConnection || window.matchMedia('(max-width: 680px)').matches) return;
+
+  const loadVideo = () => {
+    if (!video.isConnected || source.src) return;
+    source.src = source.dataset.src;
+    video.load();
+    video.play().catch(() => {});
+  };
+  const deferLoad = () => {
+    if ('requestIdleCallback' in window) window.requestIdleCallback(loadVideo, { timeout: 3500 });
+    else window.setTimeout(loadVideo, 1200);
+  };
+
+  if (document.readyState === 'complete') deferLoad();
+  else window.addEventListener('load', deferLoad, { once: true });
 }
 
 /**
@@ -205,53 +236,70 @@ function initEnquiryForms() {
     }
 
     form.addEventListener('submit', event => {
-      event.preventDefault();
       if (!form.checkValidity()) {
+        event.preventDefault();
         form.reportValidity();
         return;
       }
 
-      const data = Object.fromEntries(new FormData(form).entries());
-      const isEmployer = data.enquiry_type === 'employer';
-      const name = data.name || '';
-      const subject = encodeURIComponent(
-        isEmployer
-          ? `Employer hiring enquiry - ${data.company_name || name}`
-          : `Candidate career enquiry - ${name}`
-      );
-      const details = [
-        'Hello Collab Create Recruitment team,',
-        '',
-        `Enquiry type: ${isEmployer ? 'Employer (hiring)' : 'Candidate (seeking employment)'}`,
-        `Name: ${name}`,
-        `Email: ${data.email || ''}`,
-        data.phone ? `Phone: ${data.phone}` : '',
-        isEmployer
-          ? `Company: ${data.company_name || ''}\nRoles needed: ${data.roles_needed || ''}\nSector: ${data.sector || ''}`
-          : `Target sector: ${data.candidate_sector || ''}\nExperience: ${data.experience_summary || ''}`,
-        '',
-        `Message: ${data.message || ''}`
-      ].filter(Boolean).join('\n');
-      const mailto = `mailto:info@collabcreaterecruitment.com?subject=${subject}&body=${encodeURIComponent(details)}`;
+      const fileInput = form.querySelector('input[type="file"]');
+      const file = fileInput?.files?.[0];
+      if (fileInput && !file) {
+        event.preventDefault();
+        fileInput.reportValidity();
+        return;
+      }
 
+      if (file) {
+        const extension = file.name.split('.').pop().toLowerCase();
+        const allowedExtensions = ['pdf', 'doc', 'docx'];
+        if (!allowedExtensions.includes(extension)) {
+          event.preventDefault();
+          showFormError(statusMsg, 'Please choose a PDF or Word document (.doc or .docx).');
+          fileInput.focus();
+          return;
+        }
+        if (file.size > 10 * 1024 * 1024) {
+          event.preventDefault();
+          showFormError(statusMsg, 'Your CV must be 10 MB or smaller.');
+          fileInput.focus();
+          return;
+        }
+      }
+
+      const subjectField = form.querySelector('input[name="_subject"]');
+      const nameField = form.querySelector('input[name="name"]');
+      const companyField = form.querySelector('input[name="company_name"]');
+      const isEmployer = typeInput?.value !== 'candidate';
+      if (subjectField && typeButtons.length) {
+        subjectField.value = isEmployer
+          ? `Employer vacancy enquiry - ${companyField?.value || nameField?.value || ''}`
+          : `Candidate enquiry - ${nameField?.value || ''}`;
+      }
+
+      const submitButton = event.submitter || form.querySelector('button[type="submit"]');
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.setAttribute('aria-busy', 'true');
+        submitButton.textContent = 'Sending…';
+      }
       if (statusMsg) {
-        statusMsg.replaceChildren();
-        statusMsg.className = 'form-status-message success';
+        statusMsg.textContent = 'Sending your details…';
+        statusMsg.className = 'form-status-message';
+        statusMsg.setAttribute('role', 'status');
         statusMsg.style.display = 'block';
-        const heading = document.createElement('strong');
-        heading.textContent = 'Your enquiry is ready to send.';
-        const explanation = document.createElement('p');
-        explanation.textContent = 'Choose the button below to open your email app with the enquiry details filled in. The enquiry is sent only after you send that email.';
-        const link = document.createElement('a');
-        link.href = mailto;
-        link.className = 'btn btn-secondary';
-        link.textContent = 'Open email to send enquiry';
-        link.style.marginTop = '10px';
-        statusMsg.append(heading, explanation, link);
-        statusMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     });
   });
+}
+
+function showFormError(statusMsg, message) {
+  if (!statusMsg) return;
+  statusMsg.textContent = message;
+  statusMsg.className = 'form-status-message error';
+  statusMsg.setAttribute('role', 'alert');
+  statusMsg.style.display = 'block';
+  statusMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 /**
