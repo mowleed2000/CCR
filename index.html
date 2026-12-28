@@ -7,10 +7,17 @@
   <meta name="description" content="Collab Create Recruitment connects employers and candidates through recruitment support, with payment due after a placed employee completes 28 days of employment.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/images/favicon-64.png" type="image/png">
+  <link rel="preload" as="image" href="assets/images/chart-poster.webp">
+  <link rel="preload" as="image" href="assets/images/ccr-logo-navy.webp">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- Top Announcement Bar -->
   <div class="announcement-bar">
@@ -27,7 +34,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="site-logo-link" aria-label="Collab Create Recruitment Home">
-        <img src="assets/images/ccr-logo-navy.png" alt="Collab Create Recruitment" class="brand-logo">
+        <img src="assets/images/ccr-logo-navy.webp" alt="Collab Create Recruitment" class="brand-logo">
       </a>
 
       <!-- Desktop Navigation -->
@@ -61,7 +68,7 @@
   <div id="nav-backdrop" class="nav-backdrop" aria-hidden="true"></div>
   <aside id="mobile-nav" class="mobile-nav-drawer" aria-hidden="true">
     <div class="mobile-nav-header">
-      <img src="assets/images/ccr-logo-navy.png" alt="Collab Create Recruitment" class="brand-logo-mobile">
+      <img src="assets/images/ccr-logo-navy.webp" alt="Collab Create Recruitment" class="brand-logo-mobile">
       <button id="nav-close" class="mobile-close-btn" aria-label="Close Navigation Menu">&times;</button>
     </div>
     <nav class="mobile-nav-body" aria-label="Mobile Navigation">
@@ -89,7 +96,7 @@
   <main id="main-content">
     <!-- Full-screen animated recruitment graph background -->
     <section class="hero-section hero-video-hero">
-      <video class="hero-background-video" loop muted playsinline preload="none" poster="assets/images/chart-poster.jpg" aria-hidden="true" tabindex="-1" data-hero-video>
+      <video class="hero-background-video" loop muted playsinline preload="none" poster="assets/images/chart-poster.webp" aria-hidden="true" tabindex="-1" data-hero-video>
         <source data-src="assets/videos/hero-chart.mp4" type="video/mp4">
       </video>
       <div class="hero-video-shade" aria-hidden="true"></div>
@@ -114,13 +121,13 @@
     </section>
 
     <!-- Metaphor Section: De-risking Hiring -->
-    <section class="section section-light">
+    <section id="approach" class="section section-light">
       <div class="container">
         <div class="grid-2-col align-center">
           <div class="image-showcase-wrapper">
             <div class="image-accent-glow"></div>
             <img 
-              src="assets/images/gambling-risk.jpg" 
+              src="assets/images/gambling-risk.webp" 
               alt="Two dice rolling on a smooth surface representing the risk employers face with traditional upfront recruitment fees" 
               class="featured-image rounded-xl shadow-lg"
               loading="lazy"
@@ -174,7 +181,7 @@
           <div class="portal-card">
             <div class="portal-card-img-wrap">
               <img 
-                src="assets/images/corporate-employees.jpg" 
+                src="assets/images/corporate-employees.webp" 
                 alt="A cohesive corporate team collaborating productively" 
                 class="portal-img"
                 loading="lazy"
@@ -210,7 +217,7 @@
           <div class="portal-card">
             <div class="portal-card-img-wrap">
               <img 
-                src="assets/images/successful-placement.jpg" 
+                src="assets/images/successful-placement.webp" 
                 alt="Professional candidate with employment folder smiling in a modern office" 
                 class="portal-img"
                 loading="lazy"
@@ -261,7 +268,7 @@
           <div class="sector-card">
             <div class="sector-image-wrap">
               <img 
-                src="assets/images/chefs.jpg" 
+                src="assets/images/chefs.webp" 
                 alt="Professional kitchen chefs carefully plating cuisine in a commercial kitchen" 
                 class="sector-img"
                 loading="lazy"
@@ -285,7 +292,7 @@
           <div class="sector-card">
             <div class="sector-image-wrap">
               <img 
-                src="assets/images/delivery-driver.jpg" 
+                src="assets/images/delivery-driver.webp" 
                 alt="Courier delivery driver handing over parcel to a customer" 
                 class="sector-img"
                 loading="lazy"
@@ -301,7 +308,7 @@
                 <li>Warehouse Coordinators</li>
                 <li>Supply Chain Operatives</li>
               </ul>
-              <a href="jobs.html#logistics" class="sector-link">Explore Sector &rarr;</a>
+              <a href="jobs.html#delivery" class="sector-link">Explore Sector &rarr;</a>
             </div>
           </div>
 
@@ -309,7 +316,7 @@
           <div class="sector-card">
             <div class="sector-image-wrap">
               <img 
-                src="assets/images/table-employees.jpg" 
+                src="assets/images/table-employees.webp" 
                 alt="Corporate office colleagues collaborating around a conference table" 
                 class="sector-img"
                 loading="lazy"
@@ -325,7 +332,7 @@
                 <li>Customer Care Specialists</li>
                 <li>Operations & Project Support</li>
               </ul>
-              <a href="jobs.html#corporate" class="sector-link">Explore Sector &rarr;</a>
+              <a href="jobs.html#office" class="sector-link">Explore Sector &rarr;</a>
             </div>
           </div>
         </div>
@@ -348,7 +355,7 @@
           <div class="step-card">
             <div class="step-number-pill">01</div>
             <div class="step-img-box">
-              <img src="assets/images/man-meeting.jpg" alt="Consultative business discussion" loading="lazy">
+              <img src="assets/images/man-meeting.webp" alt="Consultative business discussion" loading="lazy">
             </div>
             <h3 class="step-heading">Role Consultation</h3>
             <p class="step-copy">
@@ -360,7 +367,7 @@
           <div class="step-card">
             <div class="step-number-pill">02</div>
             <div class="step-img-box">
-              <img src="assets/images/cv-review.jpg" alt="Recruiter reviewing CV and credentials" loading="lazy">
+              <img src="assets/images/cv-review.webp" alt="Recruiter reviewing CV and credentials" loading="lazy">
             </div>
             <h3 class="step-heading">Sourcing & Screening</h3>
             <p class="step-copy">
@@ -372,7 +379,7 @@
           <div class="step-card">
             <div class="step-number-pill">03</div>
             <div class="step-img-box">
-              <img src="assets/images/job-interviews.jpg" alt="Professional 1-on-1 job interview" loading="lazy">
+              <img src="assets/images/job-interviews.webp" alt="Professional 1-on-1 job interview" loading="lazy">
             </div>
             <h3 class="step-heading">Client Interviews</h3>
             <p class="step-copy">
@@ -384,7 +391,7 @@
           <div class="step-card">
             <div class="step-number-pill">04</div>
             <div class="step-img-box">
-              <img src="assets/images/hired-handshake.jpg" alt="Contract handshake upon successful placement" loading="lazy">
+              <img src="assets/images/hired-handshake.webp" alt="Contract handshake upon successful placement" loading="lazy">
             </div>
             <h3 class="step-heading">Placement & Onboarding</h3>
             <p class="step-copy">
@@ -396,7 +403,7 @@
           <div class="step-card step-card--highlight">
             <div class="step-number-pill step-number-pill--gold">05</div>
             <div class="step-img-box">
-              <img src="assets/images/corporate-building.jpg" alt="Modern corporate building representing established placement" loading="lazy">
+              <img src="assets/images/corporate-building.webp" alt="Modern corporate building representing established placement" loading="lazy">
             </div>
             <h3 class="step-heading">28-Day Settlement</h3>
             <p class="step-copy">
@@ -445,7 +452,7 @@
           </div>
           <div class="image-showcase-wrapper">
             <img 
-              src="assets/images/candidate-portraits.jpg" 
+              src="assets/images/candidate-portraits.webp" 
               alt="Grid of diverse professional candidates representing Collab Create Recruitment's candidate talent pool" 
               class="featured-image rounded-xl shadow-lg"
               loading="lazy"
@@ -485,7 +492,7 @@
         <!-- Col 1: Brand & Logo -->
         <div class="footer-brand-col">
           <a href="index.html" class="footer-logo-link">
-            <img src="assets/images/ccr-logo-white.png" alt="Collab Create Recruitment" class="footer-logo" loading="lazy">
+            <img src="assets/images/ccr-logo-white.webp" alt="Collab Create Recruitment" class="footer-logo" loading="lazy">
           </a>
           <p class="footer-tagline">
             Recruitment support for employers and candidates, with a clear 28-day payment arrangement for placements.
@@ -514,7 +521,7 @@
           <h4 class="footer-col-title">For Candidates</h4>
           <ul class="footer-nav-list">
             <li><a href="candidates.html">Candidate Portal</a></li>
-            <li><a href="candidates.html#guidance">CV & Interview Guidance</a></li>
+            <li><a href="candidates.html#support">CV & Interview Guidance</a></li>
             <li><a href="jobs.html">Explore Roles</a></li>
             <li><a href="how-it-works.html#candidate-tab">Candidate Pathway</a></li>
             <li><a href="contact.html?type=candidate">Register Your Details</a></li>
@@ -539,13 +546,13 @@
             &copy; <span class="current-year">2026</span> Collab Create Recruitment. All rights reserved.
           </p>
           <p class="footer-compliance-text">
-            Payment for placements is due after the placed employee has completed 28 days of employment. Direct enquiries: <a href="mailto:info@collabcreaterecruitment.com">info@collabcreaterecruitment.com</a>.
+            Payment for placements is due after the placed employee has completed 28 days of employment. Direct enquiries: <a href="mailto:info@collabcreaterecruitment.com">info@collabcreaterecruitment.com</a>. <a href="privacy.html">Privacy information</a>.
           </p>
         </div>
       </div>
     </div>
   </footer>
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>

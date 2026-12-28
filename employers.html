@@ -7,10 +7,15 @@
   <meta name="description" content="Find candidates for your vacancy with clear communication and straightforward terms. Collab Create Recruitment offers our reassuring 28-day settlement arrangement: payment is due after 28 days of completed employment.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/images/favicon-64.png" type="image/png">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- Top Announcement Bar -->
   <div class="announcement-bar">
@@ -27,7 +32,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="site-logo-link" aria-label="Collab Create Recruitment Home">
-        <img src="assets/images/ccr-logo-navy.png" alt="Collab Create Recruitment" class="brand-logo">
+        <img src="assets/images/ccr-logo-navy.webp" alt="Collab Create Recruitment" class="brand-logo">
       </a>
 
       <nav class="desktop-nav" aria-label="Main Navigation">
@@ -59,7 +64,7 @@
   <div id="nav-backdrop" class="nav-backdrop" aria-hidden="true"></div>
   <aside id="mobile-nav" class="mobile-nav-drawer" aria-hidden="true">
     <div class="mobile-nav-header">
-      <img src="assets/images/ccr-logo-navy.png" alt="Collab Create Recruitment" class="brand-logo-mobile">
+      <img src="assets/images/ccr-logo-navy.webp" alt="Collab Create Recruitment" class="brand-logo-mobile">
       <button id="nav-close" class="mobile-close-btn" aria-label="Close Navigation Menu">&times;</button>
     </div>
     <nav class="mobile-nav-body" aria-label="Mobile Navigation">
@@ -105,7 +110,7 @@
         <div class="grid-2-col align-center">
           <div class="image-showcase-wrapper">
             <img 
-              src="assets/images/gambling-risk.jpg" 
+              src="assets/images/gambling-risk.webp" 
               alt="Two dice rolling on a smooth surface representing the reduced financial risk with our 28-day settlement model" 
               class="featured-image rounded-xl shadow-lg"
               loading="lazy"
@@ -212,7 +217,7 @@
         <div class="grid-3-col gap-6 mt-12">
           <div class="portal-card">
             <div class="portal-card-img-wrap">
-              <img src="assets/images/production-workers.jpg" alt="Commercial restaurant kitchen with chefs plating" class="portal-img" loading="lazy">
+              <img src="assets/images/chefs.webp" alt="Commercial restaurant kitchen with chefs plating" class="portal-img" loading="lazy">
             </div>
             <div class="portal-card-body">
               <h3 class="portal-title">Hospitality & Culinary</h3>
@@ -229,7 +234,7 @@
 
           <div class="portal-card">
             <div class="portal-card-img-wrap">
-              <img src="assets/images/forklift-worker.jpg" alt="Delivery driver handing over goods" class="portal-img" loading="lazy">
+              <img src="assets/images/delivery-driver.webp" alt="Delivery driver handing over goods" class="portal-img" loading="lazy">
             </div>
             <div class="portal-card-body">
               <h3 class="portal-title">Logistics & Supply Chain</h3>
@@ -246,7 +251,7 @@
 
           <div class="portal-card">
             <div class="portal-card-img-wrap">
-              <img src="assets/images/it-worker.jpg" alt="Modern office workspace hall with corporate professionals" class="portal-img" loading="lazy">
+              <img src="assets/images/corporate-employees.webp" alt="Modern office workspace with corporate professionals" class="portal-img" loading="lazy">
             </div>
             <div class="portal-card-body">
               <h3 class="portal-title">Corporate & Business Support</h3>
@@ -284,7 +289,7 @@
           </div>
           <div class="image-showcase-wrapper">
             <img 
-              src="assets/images/sales-professional.jpg" 
+              src="assets/images/candidate-portraits.webp" 
               alt="Grid of diverse UK professional candidate portraits" 
               class="featured-image rounded-xl shadow-lg"
               loading="lazy"
@@ -306,7 +311,7 @@
         </div>
 
         <div class="form-card max-w-3xl mx-auto mt-10">
-          <form class="enquiry-form" action="https://formsubmit.co/info@collabcreaterecruitment.com" method="POST" enctype="multipart/form-data" novalidate>
+          <form class="enquiry-form" action="https://formsubmit.co/info@collabcreaterecruitment.com" method="POST" enctype="multipart/form-data">
             <input type="hidden" name="_next" value="https://mowleed2000.github.io/CCR/thanks.html">
             <input type="hidden" name="_subject" value="New employer vacancy enquiry">
             <input type="hidden" name="_template" value="table">
@@ -448,7 +453,7 @@
       <div class="footer-grid">
         <div class="footer-brand-col">
           <a href="index.html" class="footer-logo-link">
-            <img src="assets/images/ccr-logo-white.png" alt="Collab Create Recruitment" class="footer-logo" loading="lazy">
+            <img src="assets/images/ccr-logo-white.webp" alt="Collab Create Recruitment" class="footer-logo" loading="lazy">
           </a>
           <p class="footer-tagline">
             Recruitment support for employers and candidates, with a clear 28-day payment arrangement for placements.
@@ -475,7 +480,7 @@
           <h4 class="footer-col-title">For Candidates</h4>
           <ul class="footer-nav-list">
             <li><a href="candidates.html">Candidate Portal</a></li>
-            <li><a href="candidates.html#guidance">CV & Interview Guidance</a></li>
+            <li><a href="candidates.html#support">CV & Interview Guidance</a></li>
             <li><a href="jobs.html">Explore Roles</a></li>
             <li><a href="how-it-works.html#candidate-tab">Candidate Pathway</a></li>
             <li><a href="contact.html?type=candidate">Register Your Details</a></li>
@@ -499,13 +504,13 @@
             &copy; <span class="current-year">2026</span> Collab Create Recruitment. All rights reserved.
           </p>
           <p class="footer-compliance-text">
-            Payment for placements is due after the placed employee has completed 28 days of employment. Direct enquiries: <a href="mailto:info@collabcreaterecruitment.com">info@collabcreaterecruitment.com</a>.
+            Payment for placements is due after the placed employee has completed 28 days of employment. Direct enquiries: <a href="mailto:info@collabcreaterecruitment.com">info@collabcreaterecruitment.com</a>. <a href="privacy.html">Privacy information</a>.
           </p>
         </div>
       </div>
     </div>
   </footer>
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>

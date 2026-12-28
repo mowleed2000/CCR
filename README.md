@@ -21,11 +21,12 @@ Official website for **Collab Create Recruitment**, connecting employers and can
 ## Technology Stack
 - Semantic HTML5 & CSS3 with CSS custom properties (responsive typography, fluid grid, luxury dark/gold aesthetics).
 - Modern Vanilla JavaScript (accessible mobile drawer, responsive hero video controls, tabbed timeline navigation, dynamic dual-mode form switching).
-- Compressed photography and a deferred HTML5 MP4 hero video to reduce initial page weight.
+- Compressed WebP photography, resized brand logos, and a deferred lightweight HTML5 MP4 hero video to reduce initial page weight.
 - Native FormSubmit forms; candidate registration accepts PDF, DOC and DOCX CVs up to 10 MB.
+- Form success redirects resolve against the current site path, including GitHub Pages under `/CCR/`.
 
 ## Form setup before launch
-FormSubmit requires a one-time confirmation from `info@collabcreaterecruitment.com` before it forwards submissions. Submit a first enquiry after publishing, then follow the activation link sent to that inbox. FormSubmit's documentation describes 30-day retention for archived submissions; see the privacy page for the details disclosed to visitors.
+FormSubmit requires a one-time confirmation from `info@collabcreaterecruitment.com` before it forwards submissions. Submit a first enquiry after publishing, then follow the activation link sent to that inbox. Until that confirmation is completed, visitors may see FormSubmit's activation screen instead of `thanks.html`. FormSubmit's documentation describes 30-day retention for archived submissions; see the privacy page for the details disclosed to visitors.
 
 ## Contact
 - Email: [info@collabcreaterecruitment.com](mailto:info@collabcreaterecruitment.com)

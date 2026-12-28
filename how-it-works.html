@@ -7,10 +7,15 @@
   <meta name="description" content="Understand the Collab Create Recruitment process: our structured 5-step journey for employers featuring our 28-day settlement arrangement, and our guided pathway for candidates.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/images/favicon-64.png" type="image/png">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- Top Announcement Bar -->
   <div class="announcement-bar">
@@ -27,7 +32,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="site-logo-link" aria-label="Collab Create Recruitment Home">
-        <img src="assets/images/ccr-logo-navy.png" alt="Collab Create Recruitment" class="brand-logo">
+        <img src="assets/images/ccr-logo-navy.webp" alt="Collab Create Recruitment" class="brand-logo">
       </a>
 
       <nav class="desktop-nav" aria-label="Main Navigation">
@@ -59,7 +64,7 @@
   <div id="nav-backdrop" class="nav-backdrop" aria-hidden="true"></div>
   <aside id="mobile-nav" class="mobile-nav-drawer" aria-hidden="true">
     <div class="mobile-nav-header">
-      <img src="assets/images/ccr-logo-navy.png" alt="Collab Create Recruitment" class="brand-logo-mobile">
+      <img src="assets/images/ccr-logo-navy.webp" alt="Collab Create Recruitment" class="brand-logo-mobile">
       <button id="nav-close" class="mobile-close-btn" aria-label="Close Navigation Menu">&times;</button>
     </div>
     <nav class="mobile-nav-body" aria-label="Mobile Navigation">
@@ -100,7 +105,7 @@
           <button class="tab-btn active" data-tab="employer-path" role="tab" aria-selected="true" id="tab-btn-emp">
             Employer Journey & 28-Day Settlement
           </button>
-          <button class="tab-btn" data-tab="candidate-path" role="tab" aria-selected="false" id="tab-btn-cand">
+          <button class="tab-btn" data-tab="candidate-path" role="tab" aria-selected="false" id="candidate-tab">
             Candidate Representation Journey
           </button>
         </div>
@@ -111,7 +116,7 @@
             <!-- Step 1 -->
             <div class="timeline-item">
               <div class="timeline-visual">
-                <img src="assets/images/warehouse-workers.jpg" alt="Recruiter and employer in a collaborative discovery meeting" class="timeline-img" loading="lazy">
+                <img src="assets/images/warehouse-workers.webp" alt="Recruiter and employer in a collaborative discovery meeting" class="timeline-img" loading="lazy">
                 <div class="timeline-step-badge">Step 01</div>
               </div>
               <div class="timeline-content">
@@ -130,7 +135,7 @@
             <!-- Step 2 -->
             <div class="timeline-item timeline-item--reverse">
               <div class="timeline-visual">
-                <img src="assets/images/finance-payroll.jpg" alt="Recruitment consultant conducting detailed CV review and qualification checks" class="timeline-img" loading="lazy">
+                <img src="assets/images/finance-payroll.webp" alt="Recruitment consultant conducting detailed CV review and qualification checks" class="timeline-img" loading="lazy">
                 <div class="timeline-step-badge">Step 02</div>
               </div>
               <div class="timeline-content">
@@ -149,7 +154,7 @@
             <!-- Step 3 -->
             <div class="timeline-item">
               <div class="timeline-visual">
-                <img src="assets/images/customer-service-talking.jpg" alt="Client conducting structured interview with candidate" class="timeline-img" loading="lazy">
+                <img src="assets/images/customer-service-talking.webp" alt="Client conducting structured interview with candidate" class="timeline-img" loading="lazy">
                 <div class="timeline-step-badge">Step 03</div>
               </div>
               <div class="timeline-content">
@@ -168,7 +173,7 @@
             <!-- Step 4 -->
             <div class="timeline-item timeline-item--reverse">
               <div class="timeline-visual">
-                <img src="assets/images/retail-staff.jpg" alt="Firm handshake sealing employment offer and start date" class="timeline-img" loading="lazy">
+                <img src="assets/images/retail-staff.webp" alt="Firm handshake sealing employment offer and start date" class="timeline-img" loading="lazy">
                 <div class="timeline-step-badge">Step 04</div>
               </div>
               <div class="timeline-content">
@@ -187,7 +192,7 @@
             <!-- Step 5: Highlight -->
             <div class="timeline-item timeline-item--highlight">
               <div class="timeline-visual">
-                <img src="assets/images/production-workers.jpg" alt="Corporate headquarters reflecting an established and successful placement" class="timeline-img" loading="lazy">
+                <img src="assets/images/production-workers.webp" alt="Corporate headquarters reflecting an established and successful placement" class="timeline-img" loading="lazy">
                 <div class="timeline-step-badge timeline-step-badge--gold">Step 05</div>
               </div>
               <div class="timeline-content">
@@ -210,12 +215,12 @@
         </div>
 
         <!-- Tab 2: Candidate Pathway -->
-        <div id="candidate-path" class="tab-pane" role="tabpanel" aria-labelledby="tab-btn-cand" hidden>
+        <div id="candidate-path" class="tab-pane" role="tabpanel" aria-labelledby="candidate-tab" hidden>
           <div class="timeline-wrapper">
             <!-- Cand Step 1 -->
             <div class="timeline-item">
               <div class="timeline-visual">
-                <img src="assets/images/cv-review.jpg" alt="Candidate profile assessment" class="timeline-img" loading="lazy">
+                <img src="assets/images/cv-review.webp" alt="Candidate profile assessment" class="timeline-img" loading="lazy">
                 <div class="timeline-step-badge">Step 01</div>
               </div>
               <div class="timeline-content">
@@ -234,7 +239,7 @@
             <!-- Cand Step 2 -->
             <div class="timeline-item timeline-item--reverse">
               <div class="timeline-visual">
-                <img src="assets/images/job-interviews.jpg" alt="Recruitment consultation and interview prep" class="timeline-img" loading="lazy">
+                <img src="assets/images/job-interviews.webp" alt="Recruitment consultation and interview prep" class="timeline-img" loading="lazy">
                 <div class="timeline-step-badge">Step 02</div>
               </div>
               <div class="timeline-content">
@@ -253,7 +258,7 @@
             <!-- Cand Step 3 -->
             <div class="timeline-item">
               <div class="timeline-visual">
-                <img src="assets/images/job-interviews.jpg" alt="Candidate taking part in a recruitment interview" class="timeline-img" loading="lazy">
+                <img src="assets/images/job-interviews.webp" alt="Candidate taking part in a recruitment interview" class="timeline-img" loading="lazy">
                 <div class="timeline-step-badge">Step 03</div>
               </div>
               <div class="timeline-content">
@@ -272,7 +277,7 @@
             <!-- Cand Step 4 -->
             <div class="timeline-item timeline-item--reverse">
               <div class="timeline-visual">
-                <img src="assets/images/tradesperson.jpg" alt="Hand reaching towards a hopeful future sunrise" class="timeline-img" loading="lazy">
+                <img src="assets/images/tradesperson.webp" alt="Hand reaching towards a hopeful future sunrise" class="timeline-img" loading="lazy">
                 <div class="timeline-step-badge timeline-step-badge--gold">Step 04</div>
               </div>
               <div class="timeline-content">
@@ -366,7 +371,7 @@
       <div class="footer-grid">
         <div class="footer-brand-col">
           <a href="index.html" class="footer-logo-link">
-            <img src="assets/images/ccr-logo-white.png" alt="Collab Create Recruitment" class="footer-logo" loading="lazy">
+            <img src="assets/images/ccr-logo-white.webp" alt="Collab Create Recruitment" class="footer-logo" loading="lazy">
           </a>
           <p class="footer-tagline">
             Recruitment support for employers and candidates, with a clear 28-day payment arrangement for placements.
@@ -393,7 +398,7 @@
           <h4 class="footer-col-title">For Candidates</h4>
           <ul class="footer-nav-list">
             <li><a href="candidates.html">Candidate Portal</a></li>
-            <li><a href="candidates.html#guidance">CV & Interview Guidance</a></li>
+            <li><a href="candidates.html#support">CV & Interview Guidance</a></li>
             <li><a href="jobs.html">Explore Roles</a></li>
             <li><a href="how-it-works.html#candidate-tab">Candidate Pathway</a></li>
             <li><a href="candidates.html#register">Register Your Details</a></li>
@@ -417,13 +422,13 @@
             &copy; <span class="current-year">2026</span> Collab Create Recruitment. All rights reserved.
           </p>
           <p class="footer-compliance-text">
-            Payment for placements is due after the placed employee has completed 28 days of employment. Direct enquiries: <a href="mailto:info@collabcreaterecruitment.com">info@collabcreaterecruitment.com</a>.
+            Payment for placements is due after the placed employee has completed 28 days of employment. Direct enquiries: <a href="mailto:info@collabcreaterecruitment.com">info@collabcreaterecruitment.com</a>. <a href="privacy.html">Privacy information</a>.
           </p>
         </div>
       </div>
     </div>
   </footer>
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>

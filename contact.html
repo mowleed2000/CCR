@@ -7,10 +7,15 @@
   <meta name="description" content="Get in touch with Collab Create Recruitment. Enquire about our 28-day settlement employer recruitment services or register your CV as a candidate.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/images/favicon-64.png" type="image/png">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- Announcement Bar -->
   <div class="announcement-bar">
@@ -27,7 +32,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="site-logo-link" aria-label="Collab Create Recruitment Home">
-        <img src="assets/images/ccr-logo-navy.png" alt="Collab Create Recruitment" class="brand-logo">
+        <img src="assets/images/ccr-logo-navy.webp" alt="Collab Create Recruitment" class="brand-logo">
       </a>
 
       <nav class="desktop-nav" aria-label="Main Navigation">
@@ -59,7 +64,7 @@
   <div id="nav-backdrop" class="nav-backdrop" aria-hidden="true"></div>
   <aside id="mobile-nav" class="mobile-nav-drawer" aria-hidden="true">
     <div class="mobile-nav-header">
-      <img src="assets/images/ccr-logo-navy.png" alt="Collab Create Recruitment" class="brand-logo-mobile">
+      <img src="assets/images/ccr-logo-navy.webp" alt="Collab Create Recruitment" class="brand-logo-mobile">
       <button id="nav-close" class="mobile-close-btn" aria-label="Close Navigation Menu">&times;</button>
     </div>
     <nav class="mobile-nav-body" aria-label="Mobile Navigation">
@@ -119,7 +124,7 @@
             <!-- Supporting contact image -->
             <div class="mt-8">
               <img 
-                src="assets/images/customer-service-talking.jpg" 
+                src="assets/images/customer-service-talking.webp" 
                 alt="Recruiter and business partner reviewing recruitment requirements" 
                 class="rounded-lg shadow-sm w-full"
                 loading="lazy"
@@ -145,7 +150,7 @@
                 </button>
               </div>
 
-              <form class="enquiry-form" action="https://formsubmit.co/info@collabcreaterecruitment.com" method="POST" enctype="multipart/form-data" novalidate>
+              <form class="enquiry-form" action="https://formsubmit.co/info@collabcreaterecruitment.com" method="POST" enctype="multipart/form-data">
                 <input type="hidden" name="_next" value="https://mowleed2000.github.io/CCR/thanks.html">
                 <input type="hidden" name="_subject" value="New recruitment enquiry">
                 <input type="hidden" name="_template" value="table">
@@ -193,17 +198,17 @@
                 </div>
 
                 <!-- Candidate Specific Field: Preferred Sector & Experience -->
-                <div class="form-row-2 field-candidate" style="display: none;">
+                <div class="form-row-2 field-candidate" hidden>
                   <div class="form-group">
                     <label class="form-label" for="contact-cand-sector">Target Sector <span class="required">*</span></label>
-                    <select id="contact-cand-sector" name="candidate_sector" class="form-control">
+                    <select id="contact-cand-sector" name="candidate_sector" class="form-control" data-req="true" disabled>
                       <option value="">Select Target Sector</option>
                       <option value="Retail">Retail</option><option value="Technology & IT">Technology & IT</option><option value="Sales">Sales</option><option value="Customer Service">Customer Service</option><option value="Finance & Payroll">Finance & Payroll</option><option value="Security & Front Desk">Security & Front Desk</option><option value="Cleaning & Facilities">Cleaning & Facilities</option><option value="Healthcare">Healthcare</option><option value="Care & Support">Care & Support</option><option value="Engineering & Technical">Engineering & Technical</option><option value="Manufacturing & Production">Manufacturing & Production</option><option value="Skilled Trades">Skilled Trades</option><option value="HGV & Transport">HGV & Transport</option><option value="Forklift & Plant">Forklift & Plant</option><option value="Warehousing & Distribution">Warehousing & Distribution</option><option value="Hospitality & Chefs">Hospitality & Chefs</option><option value="Delivery & Logistics">Delivery & Logistics</option><option value="Office & Administration">Office & Administration</option><option value="Other">Other</option>
                     </select>
                   </div>
                   <div class="form-group">
                     <label class="form-label" for="contact-experience">Experience Level <span class="required">*</span></label>
-                    <select id="contact-experience" name="experience_summary" class="form-control">
+                    <select id="contact-experience" name="experience_summary" class="form-control" data-req="true" disabled>
                       <option value="">Select Experience</option>
                       <option value="Entry Level (0 - 1 year)">Entry Level (0 - 1 year)</option>
                       <option value="1 - 3 years">1 - 3 years</option>
@@ -212,6 +217,8 @@
                     </select>
                   </div>
                 </div>
+
+                <p class="file-help-text field-candidate" hidden>To upload a CV, please use the <a href="candidates.html#register">candidate registration form</a>.</p>
 
                 <!-- Message -->
                 <div class="form-group">
@@ -245,7 +252,7 @@
       <div class="footer-grid">
         <div class="footer-brand-col">
           <a href="index.html" class="footer-logo-link">
-            <img src="assets/images/ccr-logo-white.png" alt="Collab Create Recruitment" class="footer-logo" loading="lazy">
+            <img src="assets/images/ccr-logo-white.webp" alt="Collab Create Recruitment" class="footer-logo" loading="lazy">
           </a>
           <p class="footer-tagline">
             Recruitment support for employers and candidates, with a clear 28-day payment arrangement for placements.
@@ -272,7 +279,7 @@
           <h4 class="footer-col-title">For Candidates</h4>
           <ul class="footer-nav-list">
             <li><a href="candidates.html">Candidate Portal</a></li>
-            <li><a href="candidates.html#guidance">CV & Interview Guidance</a></li>
+            <li><a href="candidates.html#support">CV & Interview Guidance</a></li>
             <li><a href="jobs.html">Explore Roles</a></li>
             <li><a href="how-it-works.html#candidate-tab">Candidate Pathway</a></li>
             <li><a href="candidates.html#register">Register Your Details</a></li>
@@ -296,13 +303,13 @@
             &copy; <span class="current-year">2026</span> Collab Create Recruitment. All rights reserved.
           </p>
           <p class="footer-compliance-text">
-            Payment for placements is due after the placed employee has completed 28 days of employment. Direct enquiries: <a href="mailto:info@collabcreaterecruitment.com">info@collabcreaterecruitment.com</a>.
+            Payment for placements is due after the placed employee has completed 28 days of employment. Direct enquiries: <a href="mailto:info@collabcreaterecruitment.com">info@collabcreaterecruitment.com</a>. <a href="privacy.html">Privacy information</a>.
           </p>
         </div>
       </div>
     </div>
   </footer>
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>

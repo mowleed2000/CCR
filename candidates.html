@@ -7,10 +7,15 @@
   <meta name="description" content="Advance your career with Collab Create Recruitment. Free consultation, professional CV review, interview preparation, and genuine UK employment opportunities.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/images/favicon-64.png" type="image/png">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- Top Announcement Bar -->
   <div class="announcement-bar">
@@ -27,7 +32,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="site-logo-link" aria-label="Collab Create Recruitment Home">
-        <img src="assets/images/ccr-logo-navy.png" alt="Collab Create Recruitment" class="brand-logo">
+        <img src="assets/images/ccr-logo-navy.webp" alt="Collab Create Recruitment" class="brand-logo">
       </a>
 
       <nav class="desktop-nav" aria-label="Main Navigation">
@@ -59,7 +64,7 @@
   <div id="nav-backdrop" class="nav-backdrop" aria-hidden="true"></div>
   <aside id="mobile-nav" class="mobile-nav-drawer" aria-hidden="true">
     <div class="mobile-nav-header">
-      <img src="assets/images/ccr-logo-navy.png" alt="Collab Create Recruitment" class="brand-logo-mobile">
+      <img src="assets/images/ccr-logo-navy.webp" alt="Collab Create Recruitment" class="brand-logo-mobile">
       <button id="nav-close" class="mobile-close-btn" aria-label="Close Navigation Menu">&times;</button>
     </div>
     <nav class="mobile-nav-body" aria-label="Mobile Navigation">
@@ -76,7 +81,7 @@
       <div class="mobile-nav-actions">
         <a href="candidates.html#register" class="btn btn-secondary btn-block">Register CV</a>
         <div class="mobile-contact-info">
-          <span>Candidate Inquiries:</span>
+          <span>Candidate Enquiries:</span>
           <a href="mailto:info@collabcreaterecruitment.com">info@collabcreaterecruitment.com</a>
         </div>
       </div>
@@ -114,7 +119,7 @@
           <!-- Pillar 1: CV Review -->
           <div class="portal-card">
             <div class="portal-card-img-wrap">
-              <img src="assets/images/it-worker.jpg" alt="Recruiter reviewing CV and resume details" class="portal-img" loading="lazy">
+              <img src="assets/images/it-worker.webp" alt="Recruiter reviewing CV and resume details" class="portal-img" loading="lazy">
               <span class="portal-tag">Step 1</span>
             </div>
             <div class="portal-card-body">
@@ -128,7 +133,7 @@
           <!-- Pillar 2: Interview Coaching -->
           <div class="portal-card">
             <div class="portal-card-img-wrap">
-              <img src="assets/images/sales-professional.jpg" alt="Professional 1-on-1 interview practice" class="portal-img" loading="lazy">
+              <img src="assets/images/sales-professional.webp" alt="Professional 1-on-1 interview practice" class="portal-img" loading="lazy">
               <span class="portal-tag">Step 2</span>
             </div>
             <div class="portal-card-body">
@@ -142,7 +147,7 @@
           <!-- Pillar 3: Onboarding & Settling In -->
           <div class="portal-card">
             <div class="portal-card-img-wrap">
-              <img src="assets/images/retail-staff.jpg" alt="Candidate with successful placement offer in modern office" class="portal-img" loading="lazy">
+              <img src="assets/images/retail-staff.webp" alt="Candidate with successful placement offer in modern office" class="portal-img" loading="lazy">
               <span class="portal-tag">Step 3</span>
             </div>
             <div class="portal-card-body">
@@ -162,7 +167,7 @@
         <div class="grid-2-col align-center">
           <div class="image-showcase-wrapper">
             <img 
-              src="assets/images/candidate-portraits.jpg"
+              src="assets/images/candidate-portraits.webp"
               alt="A diverse group of professionals representing candidates across different role areas"
               class="featured-image rounded-xl shadow-lg"
               loading="lazy"
@@ -199,7 +204,7 @@
         </div>
 
         <div class="form-card max-w-3xl mx-auto mt-10">
-          <form class="enquiry-form" action="https://formsubmit.co/info@collabcreaterecruitment.com" method="POST" enctype="multipart/form-data" novalidate data-file-upload>
+          <form class="enquiry-form" action="https://formsubmit.co/info@collabcreaterecruitment.com" method="POST" enctype="multipart/form-data" data-file-upload>
             <input type="hidden" name="_next" value="https://mowleed2000.github.io/CCR/thanks.html">
             <input type="hidden" name="_subject" value="New CV registration">
             <input type="hidden" name="_template" value="table">
@@ -262,8 +267,9 @@
 
             <div class="form-group">
               <label class="form-label" for="cand-cv">Upload your CV <span class="required">*</span></label>
-              <input type="file" id="cand-cv" name="attachment" class="form-control" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required aria-describedby="cand-cv-help">
+              <input type="file" id="cand-cv" name="attachment" class="form-control" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required aria-describedby="cand-cv-help cand-cv-name">
               <p id="cand-cv-help" class="file-help-text">PDF or Word document (.doc or .docx), up to 10 MB.</p>
+              <p id="cand-cv-name" class="file-selected-name" data-file-name>No file selected yet.</p>
             </div>
 
             <label class="form-consent"><input type="checkbox" name="privacy_consent" value="I have read the privacy information" required><span>I have read the <a href="privacy.html">privacy information</a> and agree that my details and CV may be used to respond to my recruitment enquiry.</span></label>
@@ -341,7 +347,7 @@
       <div class="footer-grid">
         <div class="footer-brand-col">
           <a href="index.html" class="footer-logo-link">
-            <img src="assets/images/ccr-logo-white.png" alt="Collab Create Recruitment" class="footer-logo" loading="lazy">
+            <img src="assets/images/ccr-logo-white.webp" alt="Collab Create Recruitment" class="footer-logo" loading="lazy">
           </a>
           <p class="footer-tagline">
             Recruitment support for employers and candidates, with a clear 28-day payment arrangement for placements.
@@ -392,13 +398,13 @@
             &copy; <span class="current-year">2026</span> Collab Create Recruitment. All rights reserved.
           </p>
           <p class="footer-compliance-text">
-            Candidate services are 100% free. Direct enquiries: <a href="mailto:info@collabcreaterecruitment.com">info@collabcreaterecruitment.com</a>.
+            Candidate services are 100% free. Direct enquiries: <a href="mailto:info@collabcreaterecruitment.com">info@collabcreaterecruitment.com</a>. <a href="privacy.html">Privacy information</a>.
           </p>
         </div>
       </div>
     </div>
   </footer>
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>

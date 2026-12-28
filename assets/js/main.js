@@ -7,12 +7,42 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
   initStickyHeader();
   initTabs();
+  initHashTabs();
   initAccordions();
   initEnquiryForms();
   initCurrentYear();
   initMotionReveal();
   initHeroVideo();
 });
+
+window.addEventListener('pageshow', (event) => {
+  if (!event.persisted) return;
+  document.querySelectorAll('.enquiry-form').forEach(resetSubmitState);
+});
+
+function siteRootUrl() {
+  const path = window.location.pathname;
+  if (path.includes('/blog/')) {
+    return new URL('../', window.location.href);
+  }
+  return new URL('./', window.location.href);
+}
+
+function resetSubmitState(form) {
+  const submitButton = form.querySelector('button[type="submit"]');
+  if (submitButton) {
+    submitButton.disabled = false;
+    submitButton.removeAttribute('aria-busy');
+    if (submitButton.dataset.originalLabel) {
+      submitButton.textContent = submitButton.dataset.originalLabel;
+    }
+  }
+  const statusMsg = form.querySelector('.form-status-message');
+  if (statusMsg && statusMsg.getAttribute('role') === 'status') {
+    statusMsg.style.display = 'none';
+    statusMsg.textContent = '';
+  }
+}
 
 /**
  * Mobile Navigation Drawer Toggle & Accessibility
@@ -55,7 +85,6 @@ function initMobileNav() {
   if (closeBtn) closeBtn.addEventListener('click', closeMenu);
   if (backdrop) backdrop.addEventListener('click', closeMenu);
 
-  // Close when clicking internal navigation links inside drawer
   const drawerLinks = drawer.querySelectorAll('a');
   drawerLinks.forEach(link => {
     link.addEventListener('click', () => {
@@ -63,7 +92,6 @@ function initMobileNav() {
     });
   });
 
-  // Close on Escape key
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && drawer.classList.contains('open')) {
       closeMenu();
@@ -93,8 +121,8 @@ function initHeroVideo() {
     video.play().catch(() => {});
   };
   const deferLoad = () => {
-    if ('requestIdleCallback' in window) window.requestIdleCallback(loadVideo, { timeout: 3500 });
-    else window.setTimeout(loadVideo, 1200);
+    if ('requestIdleCallback' in window) window.requestIdleCallback(loadVideo, { timeout: 2500 });
+    else window.setTimeout(loadVideo, 900);
   };
 
   if (document.readyState === 'complete') deferLoad();
@@ -120,9 +148,31 @@ function initStickyHeader() {
   onScroll();
 }
 
-/**
- * Hero Video Controller (Play/Pause, Visibility Observer, Reduced Motion)
- */
+function activateTab(container, targetId) {
+  const buttons = container.querySelectorAll('.tab-btn, .type-tab-btn');
+  const panes = container.querySelectorAll('.tab-pane');
+  const match = Array.from(buttons).find(btn => btn.getAttribute('data-tab') === targetId);
+  if (!match) return false;
+
+  buttons.forEach(b => {
+    b.classList.remove('active');
+    b.setAttribute('aria-selected', 'false');
+  });
+  match.classList.add('active');
+  match.setAttribute('aria-selected', 'true');
+
+  panes.forEach(pane => {
+    if (pane.id === targetId) {
+      pane.classList.add('active');
+      pane.removeAttribute('hidden');
+    } else {
+      pane.classList.remove('active');
+      pane.setAttribute('hidden', 'true');
+    }
+  });
+  return true;
+}
+
 /**
  * Tab Navigation (How it works pathways, sector views)
  */
@@ -130,31 +180,29 @@ function initTabs() {
   const tabContainers = document.querySelectorAll('[data-tabs-container]');
   tabContainers.forEach(container => {
     const buttons = container.querySelectorAll('.tab-btn, .type-tab-btn');
-    const panes = container.querySelectorAll('.tab-pane');
-
     buttons.forEach(btn => {
       btn.addEventListener('click', () => {
         const targetId = btn.getAttribute('data-tab');
         if (!targetId) return;
-
-        buttons.forEach(b => {
-          b.classList.remove('active');
-          b.setAttribute('aria-selected', 'false');
-        });
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
-
-        panes.forEach(pane => {
-          if (pane.id === targetId) {
-            pane.classList.add('active');
-            pane.removeAttribute('hidden');
-          } else {
-            pane.classList.remove('active');
-            pane.setAttribute('hidden', 'true');
-          }
-        });
+        activateTab(container, targetId);
       });
     });
+  });
+}
+
+function initHashTabs() {
+  const hash = window.location.hash.replace('#', '');
+  if (!hash) return;
+  const aliases = {
+    'candidate-tab': 'candidate-path',
+    'candidate-path': 'candidate-path',
+    'employer-tab': 'employer-path',
+    'employer-path': 'employer-path'
+  };
+  const targetId = aliases[hash];
+  if (!targetId) return;
+  document.querySelectorAll('[data-tabs-container]').forEach(container => {
+    activateTab(container, targetId);
   });
 }
 
@@ -170,7 +218,6 @@ function initAccordions() {
     questionBtn.addEventListener('click', () => {
       const isOpen = item.classList.contains('open');
 
-      // Optional: close other open accordions in the same list
       const parent = item.closest('.faq-list');
       if (parent) {
         parent.querySelectorAll('.faq-item.open').forEach(openItem => {
@@ -193,65 +240,112 @@ function initAccordions() {
   });
 }
 
+function setFieldGroupState(groups, enabled, requiredSelector) {
+  groups.forEach(group => {
+    group.hidden = !enabled;
+    group.style.display = enabled ? '' : 'none';
+    group.querySelectorAll('input, select, textarea').forEach(field => {
+      field.disabled = !enabled;
+      if (!enabled) {
+        field.required = false;
+      } else if (requiredSelector) {
+        field.required = field.matches(requiredSelector);
+      }
+    });
+  });
+}
+
 /**
  * Enquiry Form Handling (Employer / Candidate dual mode & submission)
  */
 function initEnquiryForms() {
   document.querySelectorAll('.enquiry-form').forEach(form => {
-    const typeButtons = form.querySelectorAll('.type-tab-btn');
+    const typeScope = form.closest('.form-card') || form.parentElement || form;
+    const typeButtons = typeScope.querySelectorAll('.type-tab-btn');
     const typeInput = form.querySelector('input[name="enquiry_type"]');
     const employerFields = form.querySelectorAll('.field-employer');
     const candidateFields = form.querySelectorAll('.field-candidate');
     const statusMsg = form.querySelector('.form-status-message');
+    const fileInput = form.querySelector('input[type="file"]');
+    const fileNameEl = form.querySelector('[data-file-name]');
+    const submitButton = form.querySelector('button[type="submit"]');
+
+    if (submitButton && !submitButton.dataset.originalLabel) {
+      submitButton.dataset.originalLabel = submitButton.textContent.trim();
+    }
+
+    const nextField = form.querySelector('input[name="_next"]');
+    if (nextField) {
+      nextField.value = new URL('thanks.html', siteRootUrl()).href;
+    }
+    const urlField = form.querySelector('input[name="_url"]');
+    if (urlField) {
+      urlField.value = window.location.href.split('#')[0];
+    }
 
     const setType = (type) => {
       const isCandidate = type === 'candidate';
-      if (typeInput) typeInput.value = type;
+      if (typeInput) typeInput.value = isCandidate ? 'candidate' : 'employer';
 
       typeButtons.forEach(button => {
-        const active = button.dataset.type === type;
+        const active = button.dataset.type === typeInput.value;
         button.classList.toggle('active', active);
         button.setAttribute('aria-pressed', String(active));
       });
 
-      employerFields.forEach(group => {
-        group.style.display = isCandidate ? 'none' : '';
-        group.querySelectorAll('[data-req="true"]').forEach(field => {
-          field.required = !isCandidate;
-        });
-      });
-      candidateFields.forEach(group => {
-        group.style.display = isCandidate ? '' : 'none';
-        group.querySelectorAll('input, select, textarea').forEach(field => {
-          field.required = isCandidate && field.tagName === 'SELECT';
-        });
-      });
+      if (employerFields.length || candidateFields.length) {
+        setFieldGroupState(employerFields, !isCandidate, '[data-req="true"]');
+        setFieldGroupState(candidateFields, isCandidate, 'select, [data-req="true"]');
+      }
     };
 
     if (typeButtons.length) {
       typeButtons.forEach(button => {
         button.addEventListener('click', () => setType(button.dataset.type || 'employer'));
       });
-      setType(typeInput?.value || 'employer');
+      const params = new URLSearchParams(window.location.search);
+      const requestedType = params.get('type');
+      const initialType = requestedType === 'candidate' || requestedType === 'employer'
+        ? requestedType
+        : (typeInput?.value || 'employer');
+      setType(initialType);
+    }
+
+    if (fileInput) {
+      fileInput.addEventListener('change', () => {
+        const file = fileInput.files?.[0];
+        if (fileNameEl) {
+          fileNameEl.textContent = file ? `Selected file: ${file.name}` : 'No file selected yet.';
+        }
+        if (statusMsg && statusMsg.classList.contains('error')) {
+          statusMsg.style.display = 'none';
+        }
+      });
     }
 
     form.addEventListener('submit', event => {
+      const honey = form.querySelector('input[name="_honey"]');
+      if (honey && honey.value) {
+        event.preventDefault();
+        return;
+      }
+
       if (!form.checkValidity()) {
         event.preventDefault();
         form.reportValidity();
         return;
       }
 
-      const fileInput = form.querySelector('input[type="file"]');
       const file = fileInput?.files?.[0];
-      if (fileInput && !file) {
+      if (fileInput && fileInput.required && !file) {
         event.preventDefault();
         fileInput.reportValidity();
+        showFormError(statusMsg, 'Please attach your CV as a PDF or Word document.');
         return;
       }
 
       if (file) {
-        const extension = file.name.split('.').pop().toLowerCase();
+        const extension = (file.name.split('.').pop() || '').toLowerCase();
         const allowedExtensions = ['pdf', 'doc', 'docx'];
         if (!allowedExtensions.includes(extension)) {
           event.preventDefault();
@@ -277,11 +371,11 @@ function initEnquiryForms() {
           : `Candidate enquiry - ${nameField?.value || ''}`;
       }
 
-      const submitButton = event.submitter || form.querySelector('button[type="submit"]');
-      if (submitButton) {
-        submitButton.disabled = true;
-        submitButton.setAttribute('aria-busy', 'true');
-        submitButton.textContent = 'Sending…';
+      const button = event.submitter || submitButton;
+      if (button) {
+        button.disabled = true;
+        button.setAttribute('aria-busy', 'true');
+        button.textContent = 'Sending…';
       }
       if (statusMsg) {
         statusMsg.textContent = 'Sending your details…';
